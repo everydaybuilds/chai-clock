@@ -1,0 +1,495 @@
+<!doctype html>
+<!-- Made by scripts/build-page.mjs from the files in src/ and data/. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai Clock: how long do you work for a cup of tea?</title>
+<meta name="description" content="Pick a job and two countries, and watch two people work until each can afford the same thing. Built on official pay data for 104 countries.">
+<meta property="og:title" content="Chai Clock: how long do you work for a cup of tea?">
+<meta property="og:description" content="Pick a job and two countries, and watch two people work until each can afford the same thing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://everydaybuilds.github.io/chai-clock/">
+<meta property="og:image" content="https://everydaybuilds.github.io/chai-clock/docs/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two people at work, one in India and one in the United Kingdom, each earning a Big Mac">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://everydaybuilds.github.io/chai-clock/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 5h18l-3 23H10z' fill='%23B5561C'/><path d='M7 5h18l-.8 6H7.8z' fill='%23EDF3EF'/><path d='M7 5h18l-3 23H10z' fill='none' stroke='%2314261F' stroke-width='2.5' stroke-linejoin='round'/></svg>">
+<style>
+:root{--ground:#EDF3EF;--panel:#fff;--ink:#14261F;--soft:#4C6158;--line:#C6D4CC;--a:#B3315A;--b:#1668B0;--earned:#C4702F;--skin:#8A5A3C;--hair:#2A1B14;--legs:#4C6158;--quiet:#9DB0A6;
+--sign:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;--body:system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ground:#12211C;--panel:#1A2D26;--ink:#EAF2ED;--soft:#A9BDB3;--line:#35493F;--a:#D9517F;--b:#4A97DB;--earned:#D9853F;--skin:#B07D5B;--hair:#5A3D2E;--legs:#7F978B;--quiet:#5F766B;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.55 var(--body)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;max-width:68rem;margin:auto;padding:1.1rem 1.25rem}
+.mark{font:700 1.15rem var(--sign)}a{color:inherit;text-underline-offset:.2em}.top a{font-size:.9rem;color:var(--soft)}
+main{max-width:68rem;margin:auto;padding:0 1.25rem 4rem}
+.ask{font:600 clamp(1.7rem,4.6vw,3.1rem)/1.28 var(--sign);margin:1.4rem 0 .5rem;text-wrap:balance}
+.pick{display:inline-block;max-width:100%;position:relative}
+.pick select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px solid currentColor;padding:0 1.1em 0 0;max-width:100%;appearance:none;cursor:pointer;border-radius:0;text-overflow:ellipsis;field-sizing:content}
+.pick::after{content:"";position:absolute;right:.15em;top:50%;border:.2em solid transparent;border-top:.27em solid currentColor;pointer-events:none}
+option{background:var(--panel);color:var(--ink);font-size:1rem}
+.eg{color:var(--soft);margin:0 0 1.6rem}
+.own{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:end;margin:0 0 1.5rem}.own p{flex-basis:100%;margin:0}
+.own label{font-size:.9rem;color:var(--soft)}.money{display:flex;align-items:baseline;gap:.4rem;color:var(--ink)}
+.own input{font:600 1.2rem var(--sign);width:9rem;padding:.35rem .6rem;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:inherit}
+.stage{display:grid;grid-template-columns:1fr 11rem 1fr;background:var(--panel);border-radius:14px;overflow:hidden}
+.lane{padding:1.25rem 1.25rem 1rem;min-width:0;display:flex;flex-direction:column}.lane.a{--me:var(--a)}.lane.b{--me:var(--b)}
+.lane select{font:600 1.15rem var(--sign);color:var(--ink);background:transparent;border:0;border-bottom:3px solid var(--me);padding:.3rem 0;width:100%;cursor:pointer;min-height:44px}
+.scene{width:100%;display:block;margin-top:.5rem}
+.need{font:700 clamp(1.5rem,3.4vw,2.4rem)/1.1 var(--sign);margin:.6rem 0 0;font-variant-numeric:tabular-nums}
+.need small{display:block;font:400 .9rem/1.4 var(--body);color:var(--soft);margin-top:.25rem}
+.got{min-height:2.6rem;margin-top:.6rem;display:flex;flex-wrap:wrap;gap:3px;align-items:center;font:600 1rem var(--sign)}.got svg{width:19px;height:22px}
+.dial{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem .5rem}
+.dial svg{width:7.5rem}.face{fill:var(--ground);stroke:var(--ink);stroke-width:3}.ticks line{stroke:var(--soft);stroke-width:2}.hand{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.pin{fill:var(--ink)}
+.dial output{font:700 1.3rem/1.2 var(--sign);margin-top:.6rem;font-variant-numeric:tabular-nums}.cap{font-size:.82rem;color:var(--soft)}
+.ol{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.limb{fill:none;stroke:var(--skin);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.skin{fill:var(--skin)}.hair{fill:var(--hair)}.legs{fill:none;stroke:var(--legs);stroke-width:11;stroke-linecap:round}.shirt{fill:var(--me)}.fill{fill:var(--earned)}.wood{fill:var(--line)}.tool{fill:var(--quiet)}.stick{stroke:var(--soft);stroke-width:5;stroke-linecap:round;fill:none}
+.result{font:600 clamp(1.15rem,2.4vw,1.6rem)/1.4 var(--sign);margin:1.5rem 0 1rem;max-width:46rem;min-height:2.8em;text-wrap:pretty}
+.years{color:var(--soft);margin:-.4rem 0 1rem;max-width:44rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+button{font:600 1rem var(--body);min-height:44px;padding:.5rem 1.1rem;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--ground)}button:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+h2{font:700 clamp(1.4rem,3vw,2rem)/1.2 var(--sign);margin:3.5rem 0 .4rem;text-wrap:balance}h3{font:700 1.1rem var(--sign);margin:0 0 .25rem}
+.note{color:var(--soft);margin:0 0 1rem;max-width:44rem}
+#rank{list-style:none;margin:0 0 1rem;padding:0}
+#rank button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:11.5rem 1fr;gap:.8rem;align-items:center;width:100%;min-height:32px;cursor:pointer;border-radius:4px}
+#rank button:hover{background:var(--panel)}#rank button:focus-visible{outline:3px solid var(--b)}
+.who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barbox{display:flex;align-items:center;gap:.5rem;min-width:0}
+.bar{height:14px;background:var(--quiet);border-radius:0 4px 4px 0;min-width:2px;flex:none}.val{white-space:nowrap;font:600 .95rem var(--sign);font-variant-numeric:tabular-nums}
+.isa .bar{background:var(--a)}.isb .bar{background:var(--b)}.isa .who,.isb .who{font-weight:700}
+.gap{color:var(--soft);font-size:.9rem;padding:.4rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0 2rem}th,td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tbody th{font-weight:400;color:var(--soft);width:22%}td small{display:block;color:var(--soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 2.5rem}.cols p{margin:0}.credit{margin-top:2rem;font-size:.9rem;color:var(--soft);max-width:60rem}
+@media (max-width:44rem){
+ .stage{grid-template-columns:1fr 1fr}.dial{grid-column:1/-1;grid-row:1;flex-direction:row;gap:.7rem;padding:.9rem 1rem 0}.dial svg{width:3.2rem}.dial output{margin:0}
+ .lane{padding:.6rem .8rem 1rem}.lane select{font-size:1.05rem}.need small{font-size:.82rem}
+ #rank button{grid-template-columns:7.2rem 1fr}.cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><span class="mark">Chai Clock</span><a href="#data">Where the numbers come from</a></header>
+<noscript><p style="padding:1rem 1.5rem;font-weight:700">Scripts are turned off here, so the clock can’t run. Open this page in Chrome, Edge, Firefox or Safari.</p></noscript>
+<main>
+  <h1 class="ask">How long does a <span class="pick"><select id="job" aria-label="Job"></select></span> work to buy <span class="pick"><select id="item" aria-label="Item"></select></span>?</h1>
+  <p class="eg" id="eg"></p>
+
+  <form class="own" id="own" hidden>
+    <p>Type what it costs in each place, in local money.</p>
+    <label>Price in <span id="ownNameA"></span> <span class="money"><input id="ownA" type="number" inputmode="decimal" min="0" step="any"><b id="ownCurA"></b></span></label>
+    <label>Price in <span id="ownNameB"></span> <span class="money"><input id="ownB" type="number" inputmode="decimal" min="0" step="any"><b id="ownCurB"></b></span></label>
+  </form>
+
+  <section class="stage" aria-label="Two people at work">
+    <div class="lane a" id="laneA"></div>
+    <div class="dial">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="face" cx="60" cy="60" r="54"/><g class="ticks" id="ticks"></g><line id="hand" class="hand" x1="60" y1="66" x2="60" y2="18"/><circle class="pin" cx="60" cy="60" r="4"/></svg>
+      <output id="elapsed">0 min</output><span class="cap">of work so far</span>
+    </div>
+    <div class="lane b" id="laneB"></div>
+  </section>
+
+  <p class="result" id="result" aria-live="polite"></p>
+  <p class="years" id="years" hidden></p>
+  <div class="actions"><button id="again" type="button" class="main">Play the race</button><button id="link" type="button">Copy link</button><button id="picture" type="button">Save picture</button><span id="said" role="status"></span></div>
+
+  <section class="rank" id="rankWrap">
+    <h2 id="rankTitle"></h2>
+    <p class="note" id="rankNote"></p>
+    <ol id="rank"></ol>
+    <button id="more" type="button"></button>
+  </section>
+
+  <section class="data" id="data">
+    <h2>Where the numbers come from</h2>
+    <table><thead><tr><th scope="col"></th><th scope="col" id="srcA"></th><th scope="col" id="srcB"></th></tr></thead><tbody id="src"></tbody></table>
+    <div class="cols">
+      <div><h3>The sum</h3><p>Minutes of work = price ÷ hourly pay × 60. Pay is the average for employees in that job group, usually before tax. A working day here means 8 hours. Price and pay are never more than one year apart.</p></div>
+      <div><h3>Jobs are groups</h3><p>Official figures don’t split nurses from teachers, so they share one group with other professionals. Your own pay may be far from the average.</p></div>
+      <div><h3>Self-employed people are missing</h3><p>These figures cover employees only. In many countries most street sellers, farmers and day workers aren’t counted, and they often earn less.</p></div>
+      <div><h3>Years differ</h3><p>Some countries last reported pay in 2018. Compare two countries from different years with care.</p></div>
+    </div>
+    <p class="credit">Pay: <a href="https://ilostat.ilo.org/">ILOSTAT, International Labour Organization</a> (CC BY 4.0). Big Mac: <a href="https://github.com/TheEconomist/big-mac-data">The Economist, Big Mac index</a> (CC BY 4.0). Healthy food: <a href="https://databank.worldbank.org/source/food-prices-for-nutrition">World Bank, Food Prices for Nutrition</a> (CC BY 4.0), the lowest cost of a healthy diet for one person for one day. iPhone: Apple’s own online stores. Tea: each source is listed in the table above. Not connected with McDonald’s, Apple or any of these organisations.</p>
+    <p class="credit">Made by <a href="https://github.com/everydaybuilds">everydaybuilds</a>. Free and open: <a href="https://github.com/everydaybuilds/chai-clock">see the code, or give it a star, on GitHub</a>. Know the price of tea where you live? <a href="https://github.com/everydaybuilds/chai-clock/issues/new?template=tea-price.yml">Add your country</a>.</p>
+  </section>
+</main>
+<script>
+// Made by scripts/build-data.mjs. Do not edit by hand.
+globalThis.CHAI_DATA = { built: '2026-12-26', countries: {
+ALB: {"name":"Albania","cur":"ALL","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":568,"2":399,"3":348,"4":333,"5":200,"6":161,"7":204,"8":211,"9":189},"items":{"food":{"price":164.71,"date":"2018"}}},
+AGO: {"name":"Angola","cur":"AOA","year":2024,"survey":"LFS - Employment Survey","pay":{"1":1074.241,"2":1448.881,"3":1142.494,"4":604.881,"5":344.091,"6":230.406,"7":336.354,"8":378.592,"9":222.049},"items":{"food":{"price":1554.61,"date":"2024"}}},
+ARG: {"name":"Argentina","cur":"ARS","year":2025,"survey":"LFS - Permanent Household Survey, Urban","pay":{"1":17126.287,"2":10446.795,"3":7937.187,"4":7677.076,"5":4982.854,"6":3937.544,"7":5433.546,"8":5695.039,"9":4275.004},"items":{"bigmac":{"price":6600,"date":"2025-07"},"food":{"price":3079.92,"date":"2025"}}},
+AUT: {"name":"Austria","cur":"EUR","year":2021,"survey":"ADM - General Income Report","pay":{"1":43.163,"2":28.958,"3":25.369,"4":20.419,"5":14.472,"6":9.95,"7":20.782,"8":18.382,"9":13.172},"items":{"bigmac":{"price":4.29,"date":"2021-07","note":"Euro area average"},"food":{"price":1.82,"date":"2021"}}},
+BHS: {"name":"Bahamas","cur":"BSD","year":2023,"survey":"LFS - Labour Force & Household Survey","pay":{"1":21.008,"2":27.847,"3":16.727,"4":11.803,"5":9.988,"7":11.929,"8":10.257,"9":8.187},"items":{"food":{"price":5.96,"date":"2023"}}},
+BGD: {"name":"Bangladesh","cur":"BDT","year":2024,"survey":"LFS - Labour Force Survey","pay":{"1":179.773,"2":126.669,"3":101.486,"4":110.144,"5":63.371,"6":64.065,"7":65.828,"8":68.471,"9":53.428},"items":{"food":{"price":148.21,"date":"2024"}}},
+BEL: {"name":"Belgium","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":38.75,"2":26.64,"3":21.08,"4":17.09,"5":14.18,"7":15.91,"8":16.46,"9":14.04},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.75,"date":"2018"}}},
+BLZ: {"name":"Belize","cur":"BZD","year":2021,"survey":"LFS - Labour Force Survey","pay":{"1":14.615,"2":11.827,"3":8.308,"4":6.41,"5":4.359,"6":3.923,"7":6,"8":5.192,"9":4.327},"items":{"food":{"price":3.93,"date":"2021"}}},
+BTN: {"name":"Bhutan","cur":"BTN","year":2022,"survey":"LFS - Labour Force Survey","pay":{"1":144.888,"2":162.657,"3":111.103,"4":96.566,"5":73.921,"6":60.565,"7":86.172,"8":76.136,"9":63.652},"items":{"food":{"price":114.44,"date":"2022"}}},
+BOL: {"name":"Bolivia","cur":"BOB","year":2025,"survey":"LFS - Continuous Employment Survey","pay":{"1":53.068,"2":43.963,"3":29.081,"4":21.685,"5":16.292,"6":15.435,"7":17.896,"8":23.621,"9":16.157},"items":{"food":{"price":14.54,"date":"2025"}}},
+BIH: {"name":"Bosnia and Herzegovina","cur":"BAM","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":11.035,"2":11.818,"3":10.733,"4":10.506,"5":9.281,"6":9.434,"7":9.683,"8":10.111,"9":8.945},"items":{"food":{"price":5.13,"date":"2025"}}},
+BWA: {"name":"Botswana","cur":"BWP","year":2024,"survey":"HS - Multi-Topic Household Survey","pay":{"1":106.155,"2":120.977,"3":74.324,"4":25.545,"5":19.049,"7":26.954,"8":22.374,"9":9.007},"items":{"food":{"price":22.37,"date":"2024"}}},
+BRA: {"name":"Brazil","cur":"BRL","year":2025,"survey":"HS - Continuous National Household Sample Survey","pay":{"1":46.061,"2":43.289,"3":26.693,"4":16.988,"5":13.691,"6":12.198,"7":15.028,"8":15.761,"9":11.104},"items":{"bigmac":{"price":23.9,"date":"2025-07"},"food":{"price":12.62,"date":"2025"},"iphone":{"price":8299,"date":"2026-12"}}},
+BGR: {"name":"Bulgaria","cur":"BGN","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":15,"2":10,"3":8,"4":5,"5":4,"6":4,"7":5,"8":5,"9":4},"items":{"food":{"price":2.6,"date":"2018"}}},
+BFA: {"name":"Burkina Faso","cur":"XOF","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":965.685,"2":1287.362,"3":833.893,"4":807.413,"5":314.447,"6":1107.539,"7":242.166,"8":472.688,"9":456.597},"items":{"food":{"price":754.94,"date":"2025"}}},
+KHM: {"name":"Cambodia","cur":"KHR","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":9253.052,"2":12542.842,"3":9361.868,"4":8470.519,"5":6191.146,"6":8300.063,"7":6600.624,"8":6032.079,"9":4759.022},"items":{"food":{"price":7060.48,"date":"2025"}}},
+CHL: {"name":"Chile","cur":"CLP","year":2024,"survey":"HIES - Supplemental Income Survey","pay":{"1":16310.852,"2":9567.576,"3":5809.629,"4":4624.261,"5":3670.35,"6":3547.355,"7":4269.023,"8":4454.606,"9":3143.7},"items":{"bigmac":{"price":4290,"date":"2024-07"},"food":{"price":2574.32,"date":"2024"}}},
+COL: {"name":"Colombia","cur":"COP","year":2025,"survey":"LFS - Integrated Household Survey","pay":{"1":18749.773,"2":22236.766,"3":13700.301,"4":10005.077,"5":7742.093,"6":6970.429,"7":8157.161,"8":8300.041,"9":6780.942},"items":{"bigmac":{"price":22900,"date":"2025-07"},"food":{"price":7952.04,"date":"2025"}}},
+COM: {"name":"Comoros","cur":"KMF","year":2021,"survey":"LFS - National Survey on Employment and the Informal Sector","pay":{"2":2068.146,"3":850.96,"4":662.879,"5":467.498,"6":942.022,"7":755.764,"8":999.184,"9":825.161},"items":{"food":{"price":1021.07,"date":"2021"}}},
+CRI: {"name":"Costa Rica","cur":"CRC","year":2025,"survey":"LFS - Continuous Employment Survey","pay":{"1":9371.42,"2":6918.65,"3":3774.301,"4":2696.251,"5":2117.912,"6":2171.864,"7":2379.838,"8":2154.333,"9":1863.329},"items":{"bigmac":{"price":2990,"date":"2025-07"},"food":{"price":1607.89,"date":"2025"}}},
+CIV: {"name":"Côte d'Ivoire","cur":"XOF","year":2019,"survey":"LFS - National Survey on the Employment Situation","pay":{"1":639.959,"2":2124.092,"3":1353.282,"4":1854.93,"5":702.81,"6":758.765,"7":698.293,"8":944.766,"9":832.764},"items":{"food":{"price":618.3,"date":"2019"}}},
+CUW: {"name":"Curaçao","cur":"ANG","year":2018,"survey":"LFS - Labour Force Survey","pay":{"1":118.51,"2":105.97,"3":84.23,"4":60.21,"5":56.53,"7":58.07,"8":56.11,"9":44.36},"items":{"food":{"price":4.67,"date":"2018"}}},
+CYP: {"name":"Cyprus","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":32,"2":17,"3":13,"4":8,"5":7,"6":6,"7":9,"8":9,"9":6},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.96,"date":"2018"}}},
+CZE: {"name":"Czechia","cur":"CZK","year":2021,"survey":"ES - Structure of Earnings Survey","pay":{"1":500.963,"2":335.816,"3":253.533,"4":190.361,"5":168.783,"6":158.097,"7":194.023,"8":185.66,"9":135.695},"items":{"bigmac":{"price":89,"date":"2021-07"},"food":{"price":42.91,"date":"2021"}}},
+DOM: {"name":"Dominican Republic","cur":"DOP","year":2025,"survey":"LFS - Continuous National Labour Force Survey","pay":{"1":485.343,"2":379.236,"3":210.158,"4":144.249,"5":131.228,"6":114.741,"7":154.007,"8":143.823,"9":124.055},"items":{"food":{"price":133.32,"date":"2025"}}},
+ECU: {"name":"Ecuador","cur":"USD","year":2025,"survey":"LFS - National Survey on Employment, Unemployment and Underemployment","pay":{"1":8.226,"2":5.913,"3":4.592,"4":3.9,"5":3.013,"6":2.349,"7":2.933,"8":3.356,"9":2.637},"items":{"food":{"price":1.62,"date":"2025"}}},
+EGY: {"name":"Egypt","cur":"EGP","year":2024,"survey":"LFS - Labour Force Sample Survey","pay":{"1":39.939,"2":34.837,"3":32.5,"4":32.962,"5":28.399,"6":34.64,"7":35.278,"8":31.416,"9":29.314},"flags":{"1":"Break in series","2":"Break in series","3":"Break in series","4":"Break in series","5":"Break in series","6":"Break in series","7":"Break in series","8":"Break in series","9":"Break in series"},"items":{"bigmac":{"price":120,"date":"2024-07"},"food":{"price":44.4,"date":"2024"}}},
+GNQ: {"name":"Equatorial Guinea","cur":"XAF","year":2023,"survey":"HIES - National Household Survey","pay":{"1":4820.01,"2":2064.411,"3":1646.002,"4":1664.98,"5":842.396,"6":972.609,"7":1399.319,"8":844.707,"9":934.544},"items":{"food":{"price":1269.4,"date":"2023"}}},
+EST: {"name":"Estonia","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":12,"2":10,"3":8,"4":7,"5":5,"6":5,"7":7,"8":6,"9":5},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.97,"date":"2018"}}},
+SWZ: {"name":"Eswatini","cur":"SZL","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":140.465,"2":122.203,"3":50.425,"4":70.923,"5":42.446,"6":50.41,"7":89.302,"8":46.042,"9":85.816},"items":{"food":{"price":28.86,"date":"2025"}}},
+ETH: {"name":"Ethiopia","cur":"ETB","year":2021,"survey":"LFS - Labor Force Survey","pay":{"1":45.696,"2":51.529,"3":35.616,"4":24.379,"5":11.045,"6":20.206,"7":20.696,"8":21.997,"9":12.665},"items":{"food":{"price":52.1,"date":"2021"}}},
+FJI: {"name":"Fiji","cur":"FJD","year":2024,"survey":"LFS - Employment, Unemployment Survey","pay":{"1":12.886,"2":11.458,"3":10.49,"4":7.868,"5":6.314,"6":6.943,"7":7.062,"8":5.916,"9":6.383},"items":{"food":{"price":4.4,"date":"2024"}}},
+FIN: {"name":"Finland","cur":"EUR","year":2022,"survey":"ES - Structure of Earnings Survey","pay":{"1":46.8,"2":28.2,"3":21.5,"4":17.8,"5":16,"6":15,"7":18.5,"8":18.3,"9":14},"items":{"bigmac":{"price":4.65,"date":"2022-07","note":"Euro area average"},"food":{"price":2.76,"date":"2022"}}},
+FRA: {"name":"France","cur":"EUR","year":2025,"survey":"LFS - Employment Survey","pay":{"1":25.092,"2":21.563,"3":15.89,"4":13.855,"5":12.261,"6":10.834,"7":13.891,"8":13.532,"9":12.575},"items":{"bigmac":{"price":5.96,"date":"2025-07","note":"Euro area average"},"food":{"price":2.9,"date":"2025"},"iphone":{"price":1119,"date":"2026-12"}}},
+GMB: {"name":"Gambia","cur":"GMD","year":2018,"survey":"LFS - Labour Force Survey","pay":{"1":46.824,"2":32.13,"3":30.64,"4":22.266,"5":16.626,"6":20.216,"7":14.524,"8":20.687,"9":18.91},"flags":{"1":"Break in series","2":"Break in series","3":"Break in series","4":"Break in series","5":"Break in series","6":"Break in series","7":"Break in series","8":"Break in series","9":"Break in series"},"items":{"food":{"price":42.64,"date":"2018"}}},
+DEU: {"name":"Germany","cur":"EUR","year":2022,"survey":"ES - Structure of Earnings Survey","pay":{"1":46.95,"2":34.42,"3":26.45,"4":21.72,"5":18.14,"6":17.05,"7":20.81,"8":19.12,"9":15.81},"items":{"bigmac":{"price":4.65,"date":"2022-07","note":"Euro area average"},"food":{"price":2.59,"date":"2022"}}},
+GHA: {"name":"Ghana","cur":"GHS","year":2024,"survey":"HIES - Household Income and Expenditure Survey","pay":{"1":23.799,"2":19.677,"3":17.058,"4":14.069,"5":13.715,"6":17.499,"7":21.523,"8":15.483,"9":17.811},"items":{"food":{"price":21.18,"date":"2024"}}},
+GRC: {"name":"Greece","cur":"EUR","year":2020,"survey":"LFS - Labour Force Survey","pay":{"1":8.704,"2":8.906,"3":6.201,"4":5.569,"5":4.546,"6":3.969,"7":5.188,"8":5.037,"9":4.334},"items":{"bigmac":{"price":4.21,"date":"2020-07","note":"Euro area average"},"food":{"price":1.94,"date":"2020"}}},
+GTM: {"name":"Guatemala","cur":"GTQ","year":2025,"survey":"LFS - Employment and Income Survey","pay":{"1":69.347,"2":69.933,"3":36.551,"4":28.901,"5":18.29,"6":12.848,"7":17.335,"8":20.904,"9":14.51},"items":{"bigmac":{"price":31,"date":"2025-07"},"food":{"price":17.01,"date":"2025"}}},
+GIN: {"name":"Guinea","cur":"GNF","year":2019,"survey":"LFS - National Survey on Employment and the Informal Sector","pay":{"1":29292.046,"2":16922.46,"3":12680.992,"4":13378.608,"5":7033.439,"6":8823.114,"7":10385.129,"8":11722.254,"9":6437.424},"items":{"food":{"price":9186.12,"date":"2019"}}},
+GUY: {"name":"Guyana","cur":"GYD","year":2024,"survey":"LFS - Labour Force Survey","pay":{"1":1311.17,"2":993.266,"3":868.73,"4":748.151,"5":528.266,"6":648.996,"7":800.683,"8":728.196,"9":670.388},"items":{"food":{"price":659.03,"date":"2024"}}},
+HND: {"name":"Honduras","cur":"HNL","year":2025,"survey":"HS - Continuous Multi-Purpose Household Survey","pay":{"1":129.497,"2":166.158,"3":101.926,"4":86.901,"5":55.551,"6":46.731,"7":57.246,"8":61.69,"9":39.209},"items":{"bigmac":{"price":112,"date":"2025-07"},"food":{"price":61.23,"date":"2025"}}},
+HUN: {"name":"Hungary","cur":"HUF","year":2022,"survey":"ES - Structure of Earnings Survey","pay":{"1":6159,"2":4457,"3":3295,"4":2768,"5":2561,"6":2070,"7":2677,"8":2602,"9":1689},"items":{"bigmac":{"price":1030,"date":"2022-07"},"food":{"price":791.21,"date":"2022"}}},
+ISL: {"name":"Iceland","cur":"ISK","year":2022,"survey":"ES - Icelandic Survey on Earnings, Wages and Labour cost","pay":{"1":7560,"2":4740,"3":4770,"4":3650,"5":3300,"7":4180,"8":3680,"9":3060},"items":{"food":{"price":463.2,"date":"2022"}}},
+IND: {"name":"India","cur":"INR","year":2025,"survey":"LFS - Periodic Labour Force Survey","pay":{"1":201.025,"2":164.339,"3":107.833,"4":99.727,"5":61.285,"6":55.506,"7":66.718,"8":67.238,"9":50.806},"items":{"bigmac":{"price":225.75,"date":"2025-07"},"food":{"price":81.4,"date":"2025"},"tea":{"price":15,"date":"2026-03","note":"Roadside cutting chai, Delhi and Noida","source":"Business Today","url":"https://www.businesstoday.in/latest/trends/story/fuel-shock-reaches-the-chai-stall-delhi-vendors-hike-tea-prices-as-lpg-costs-surge-amid-west-asia-crisis-521281-2026-03-18"},"iphone":{"price":99900,"date":"2026-12"}}},
+IDN: {"name":"Indonesia","cur":"IDR","year":2024,"survey":"LFS - National Labour Force Survey","pay":{"1":48541.694,"2":25701.883,"3":27944.573,"4":21679.01,"5":12843.212,"6":12589.91,"7":13942.875,"8":17489.603,"9":11906.613},"items":{"bigmac":{"price":40000,"date":"2024-07"},"food":{"price":24722.36,"date":"2024"}}},
+IRQ: {"name":"Iraq","cur":"IQD","year":2021,"survey":"LFS - Labour Force Survey","pay":{"1":8580,"2":5624,"3":3565,"4":3611,"5":2754,"6":2147,"7":1860,"8":2607,"9":1942},"items":{"food":{"price":1968.21,"date":"2021"}}},
+IRL: {"name":"Ireland","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":34,"2":33,"3":24,"4":18,"5":14,"6":15,"7":17,"8":17,"9":14},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":2.25,"date":"2018"}}},
+ISR: {"name":"Israel","cur":"ILS","year":2021,"survey":"HIES - Income Survey","pay":{"1":101.6,"2":95.5,"3":67.5,"4":48.5,"5":41.4,"6":46.4,"7":50.8,"8":47.3,"9":35.4},"items":{"bigmac":{"price":17,"date":"2021-07"},"food":{"price":11.12,"date":"2021"}}},
+ITA: {"name":"Italy","cur":"EUR","year":2020,"survey":"LFS - Labour Force Survey","pay":{"1":15.135,"2":15.394,"3":11.392,"4":10.235,"5":8.733,"6":7.729,"7":9.225,"8":9.365,"9":8.549},"items":{"bigmac":{"price":4.21,"date":"2020-07","note":"Euro area average"},"food":{"price":2.21,"date":"2020"}}},
+JOR: {"name":"Jordan","cur":"JOD","year":2025,"survey":"LFS - Employment and Unemployment Survey","pay":{"1":4.436,"2":2.949,"3":2.325,"4":2.296,"5":1.594,"6":1.83,"7":2.017,"8":1.954,"9":1.505},"items":{"bigmac":{"price":2.5,"date":"2025-07"},"food":{"price":1.1,"date":"2025"}}},
+KEN: {"name":"Kenya","cur":"KES","year":2019,"survey":"HS - Continuous household survey","pay":{"1":481.797,"2":244.42,"3":242.208,"4":270.647,"5":62.375,"6":29.421,"7":78.52,"8":62.815,"9":29.361},"items":{"food":{"price":122.56,"date":"2019"}}},
+LAO: {"name":"Laos","cur":"LAK","year":2022,"survey":"LFS - Labour Force Survey","pay":{"1":18796.779,"2":14879.174,"3":15202.741,"4":15172.474,"5":15036.122,"6":18058.28,"7":13409.958,"8":19082.765,"9":17162.544},"flags":{"1":"Break in series","2":"Break in series","3":"Break in series","4":"Break in series","5":"Break in series","6":"Break in series","7":"Break in series","8":"Break in series","9":"Break in series"},"items":{"food":{"price":17068.69,"date":"2022"}}},
+LVA: {"name":"Latvia","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":11,"2":9,"3":7,"4":5,"5":4,"6":4,"7":6,"8":5,"9":4},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.72,"date":"2018"}}},
+LBN: {"name":"Lebanon","cur":"LBP","year":2019,"survey":"LFS - Labour Force Survey","pay":{"1":13598.427,"2":12307.195,"3":7947.219,"4":7083.696,"5":5231.869,"6":4456.068,"7":4551.373,"8":4688.197,"9":3551.237},"flags":{"1":"Break in series","2":"Break in series","3":"Break in series","4":"Break in series","5":"Break in series","6":"Break in series","7":"Break in series","8":"Break in series","9":"Break in series"},"items":{"bigmac":{"price":6500,"date":"2019-07"},"food":{"price":1408.91,"date":"2019"}}},
+LSO: {"name":"Lesotho","cur":"LSL","year":2024,"survey":"LFS - Integrated Labour Force Survey","pay":{"1":39.554,"2":46.908,"3":31.626,"4":17.21,"5":13.78,"7":17.296,"8":17.278,"9":9.432},"items":{"food":{"price":32.17,"date":"2024"}}},
+LTU: {"name":"Lithuania","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":8.35,"2":6.52,"3":4.84,"4":4.24,"5":3.41,"6":3.21,"7":4.36,"8":4.32,"9":2.99},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.43,"date":"2018"}}},
+LUX: {"name":"Luxembourg","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":50,"2":33,"3":27,"4":21,"5":17,"6":16,"7":18,"8":17,"9":14},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":2.43,"date":"2018"}}},
+MYS: {"name":"Malaysia","cur":"MYR","year":2020,"survey":"ES - Salaries and Wages Survey","pay":{"1":36,"2":31,"3":18,"4":13,"5":10,"6":8,"7":10,"8":10,"9":10},"items":{"bigmac":{"price":9.99,"date":"2020-07"},"food":{"price":5.38,"date":"2020"}}},
+MDV: {"name":"Maldives","cur":"MVR","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":132.626,"2":118.043,"3":89.471,"4":75.077,"5":50.566,"7":46.44,"8":52.449,"9":40.762},"items":{"food":{"price":42.61,"date":"2025"}}},
+MLI: {"name":"Mali","cur":"XOF","year":2024,"survey":"LFS - Continuous Household Employment Survey","pay":{"1":1352.602,"2":1609.253,"3":1086.891,"4":826.138,"5":706.762,"6":1381.251,"7":470.314,"8":715.631,"9":216.373},"items":{"food":{"price":742.75,"date":"2024"}}},
+MLT: {"name":"Malta","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":20,"2":15,"3":13,"4":10,"5":9,"6":8,"7":10,"8":10,"9":7},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":2.23,"date":"2018"}}},
+MUS: {"name":"Mauritius","cur":"MUR","year":2024,"survey":"LFS - Continuous Multi-Purpose Household Survey","pay":{"1":540.583,"2":356.199,"3":245.106,"4":178.298,"5":141.763,"6":131.744,"7":148.602,"8":146.586,"9":128.278},"items":{"food":{"price":94.55,"date":"2024"}}},
+MEX: {"name":"Mexico","cur":"MXN","year":2025,"survey":"LFS - National Occupation and Employment Survey","pay":{"1":123.848,"2":122.344,"3":78.666,"4":66.385,"5":47.487,"6":45.783,"7":58.089,"8":55.196,"9":46.239},"items":{"bigmac":{"price":99,"date":"2025-07"},"food":{"price":49,"date":"2025"},"iphone":{"price":21999,"date":"2026-12"}}},
+MDA: {"name":"Moldova","cur":"MDL","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":80.814,"2":74.827,"3":58.227,"4":57.454,"5":40.517,"6":31.466,"7":51.501,"8":48.241,"9":35.587},"items":{"bigmac":{"price":70,"date":"2025-07"},"food":{"price":33.43,"date":"2025"}}},
+MNG: {"name":"Mongolia","cur":"MNT","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":14220.987,"2":11970.394,"3":11116.64,"4":8953.351,"5":8055.975,"6":5690.055,"7":9877.279,"8":11184.498,"9":7062.208},"items":{"food":{"price":8436.47,"date":"2025"}}},
+MOZ: {"name":"Mozambique","cur":"MZN","year":2022,"survey":"HIES - Household Budget Survey","pay":{"1":286.885,"2":187.022,"3":101.319,"4":78.205,"5":40.385,"6":50.42,"7":70.77,"8":52.395,"9":28.011},"items":{"food":{"price":86.07,"date":"2022"}}},
+MMR: {"name":"Myanmar","cur":"MMK","year":2020,"survey":"LFS - Labour Force Survey","pay":{"1":2399.736,"2":1655.658,"3":2015.76,"4":1639.508,"5":1490.002,"6":896.136,"7":1362.678,"8":1530.48,"9":938.08},"items":{"food":{"price":1725.8,"date":"2020"}}},
+NLD: {"name":"Netherlands","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":34,"2":26,"3":20,"4":17,"5":13,"6":14,"7":16,"8":16,"9":11},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.92,"date":"2018"}}},
+NGA: {"name":"Nigeria","cur":"NGN","year":2024,"survey":"HS - General Household Survey","pay":{"1":683.429,"2":505.659,"3":682.578,"4":469.412,"5":395.722,"6":322.278,"7":704.256,"8":658.484,"9":463.705},"items":{"food":{"price":1252.47,"date":"2024"}}},
+MKD: {"name":"North Macedonia","cur":"MKD","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":452.465,"2":261.597,"3":219.994,"4":178.938,"5":155.395,"6":134.265,"7":152.355,"8":150.961,"9":141.489},"items":{"food":{"price":74.79,"date":"2018"}}},
+NOR: {"name":"Norway","cur":"NOK","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":440,"2":329,"3":320,"4":244,"5":216,"6":200,"7":240,"8":253,"9":209},"items":{"bigmac":{"price":42,"date":"2018-07"},"food":{"price":35.39,"date":"2018"}}},
+PAK: {"name":"Pakistan","cur":"PKR","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":190.908,"2":233.273,"3":208.063,"4":254.854,"5":148.641,"6":139.197,"7":141.799,"8":136.271,"9":135.823},"items":{"bigmac":{"price":1080,"date":"2025-07"},"food":{"price":259.09,"date":"2025"},"tea":{"price":62.65,"date":"2025-11","note":"Prepared tea, national average","source":"Pakistan Bureau of Statistics","url":"https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_19.11.2026.pdf"}}},
+PSE: {"name":"Palestinian Territory","cur":"ILS","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":30.901,"2":21.477,"3":21.082,"4":15.92,"5":14.182,"6":11.824,"7":25.097,"8":20.982,"9":17.362},"items":{"food":{"price":12.35,"date":"2025"}}},
+PAN: {"name":"Panama","cur":"PAB","year":2025,"survey":"LFS - Labour Market Survey","pay":{"1":9.676,"2":9.77,"3":6.27,"4":4.587,"5":3.966,"7":4.251,"8":4.531,"9":2.949},"items":{"food":{"price":2.22,"date":"2025"}}},
+PRY: {"name":"Paraguay","cur":"PYG","year":2025,"survey":"HS - Continuous Permanent Household Survey","pay":{"1":40766.689,"2":40630.277,"3":26446.639,"4":17774.827,"5":13639.202,"6":13350.642,"7":15217.657,"8":16006.498,"9":13339.432},"items":{"food":{"price":15268.51,"date":"2025"}}},
+PER: {"name":"Peru","cur":"PEN","year":2025,"survey":"LFS - Permanent Employment Survey, National","pay":{"1":38.839,"2":24.288,"3":13.914,"4":11.876,"5":6.894,"6":9.837,"7":9.059,"8":10.194,"9":7.85},"items":{"bigmac":{"price":16.9,"date":"2025-07"},"food":{"price":8.59,"date":"2025"}}},
+PHL: {"name":"Philippines","cur":"PHP","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":251.875,"2":223.233,"3":150.185,"4":130.221,"5":93.296,"6":104.076,"7":106.108,"8":98.026,"9":95.009},"items":{"bigmac":{"price":169,"date":"2025-07"},"food":{"price":92.07,"date":"2025"},"iphone":{"price":69990,"date":"2026-12"}}},
+PRT: {"name":"Portugal","cur":"EUR","year":2025,"survey":"LFS - Employment Survey","pay":{"1":12.942,"2":12.182,"3":8.997,"4":7.298,"5":6.362,"6":6.192,"7":6.677,"8":6.868,"9":5.935},"items":{"bigmac":{"price":5.96,"date":"2025-07","note":"Euro area average"},"food":{"price":2.4,"date":"2025"},"iphone":{"price":1139,"date":"2026-12"}}},
+RUS: {"name":"Russia","cur":"RUB","year":2021,"survey":"ES - Establishments sample Survey on employees' wages by Occupation","pay":{"1":666,"2":393,"3":314,"4":221,"5":206,"6":216,"7":295,"8":296,"9":168},"items":{"bigmac":{"price":135,"date":"2021-07"},"food":{"price":71.39,"date":"2021"}}},
+RWA: {"name":"Rwanda","cur":"RWF","year":2024,"survey":"LFS - Labour Force Survey","pay":{"1":2096.767,"2":1287.643,"3":1851.252,"4":1177.947,"5":565.033,"6":459.198,"7":1449.678,"8":1248.354,"9":518.806},"items":{"food":{"price":1633.25,"date":"2024"}}},
+SEN: {"name":"Senegal","cur":"XOF","year":2025,"survey":"LFS - National Employment Survey","pay":{"1":1852.905,"2":1714.576,"3":1248.445,"4":1461.014,"5":725.192,"6":490.209,"7":719.872,"8":763.111,"9":590.384},"items":{"food":{"price":847.12,"date":"2025"}}},
+SRB: {"name":"Serbia","cur":"RSD","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":704.11,"2":553.99,"3":458.43,"4":369.88,"5":291.21,"6":323.8,"7":345.38,"8":338.53,"9":272.68},"items":{"food":{"price":177.39,"date":"2018"}}},
+SLE: {"name":"Sierra Leone","cur":"SLL","year":2018,"survey":"HS - Integrated Household Survey","pay":{"1":46427.635,"2":12432.348,"3":14556.973,"4":17075.201,"5":12442.294,"6":4821.714,"7":21646.585,"8":10783.283,"9":18413.531},"items":{"food":{"price":6739.81,"date":"2018"}}},
+SVK: {"name":"Slovakia","cur":"EUR","year":2022,"survey":"ES - Annual Structure of Earnings Survey","pay":{"1":17.04,"2":11.55,"3":10.03,"4":7.71,"5":7.15,"6":6.77,"7":8.25,"8":7.7,"9":5.64},"items":{"bigmac":{"price":4.65,"date":"2022-07","note":"Euro area average"},"food":{"price":2.03,"date":"2022"}}},
+SVN: {"name":"Slovenia","cur":"EUR","year":2018,"survey":"ES - Structure of Earnings Survey","pay":{"1":20,"2":13,"3":11,"4":9,"5":7,"6":7,"7":8,"8":7,"9":6},"items":{"bigmac":{"price":4.04,"date":"2018-07","note":"Euro area average"},"food":{"price":1.73,"date":"2018"}}},
+ZAF: {"name":"South Africa","cur":"ZAR","year":2019,"survey":"LFS - Quarterly Labour Force Survey","pay":{"1":103.359,"2":127.907,"3":36.337,"4":27.907,"5":18.411,"6":14.105,"7":23.256,"8":20.52,"9":15.116},"items":{"bigmac":{"price":31,"date":"2019-07"},"food":{"price":21.32,"date":"2019"}}},
+KOR: {"name":"South Korea","cur":"KRW","year":2022,"survey":"ES - Survey on labor conditions by employment type","pay":{"1":73290,"2":29180,"4":27932,"5":17974,"6":15918,"7":21445,"8":20987,"9":14160},"items":{"bigmac":{"price":4600,"date":"2022-07"},"food":{"price":5648.29,"date":"2022"}}},
+ESP: {"name":"Spain","cur":"EUR","year":2021,"survey":"ES - Structure of Earnings Survey","pay":{"1":35,"2":25,"3":19,"4":14,"5":12,"6":14,"7":14,"8":14,"9":11},"items":{"bigmac":{"price":4.29,"date":"2021-07","note":"Euro area average"},"food":{"price":1.93,"date":"2021"}}},
+LKA: {"name":"Sri Lanka","cur":"LKR","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":599.577,"2":640.75,"3":373.536,"4":291.69,"5":222.07,"6":212.679,"7":296.289,"8":287.821,"9":211.702},"items":{"bigmac":{"price":1820,"date":"2024-01"},"food":{"price":463.23,"date":"2025"}}},
+SDN: {"name":"Sudan","cur":"SDG","year":2022,"survey":"LFS - Labor Market Panel Survey","pay":{"1":397.504,"2":1070.927,"3":545.374,"4":387.457,"5":1216.564,"6":468.861,"7":852.2,"8":762.586,"9":994.635},"flags":{"1":"Break in series","2":"Break in series","3":"Break in series","4":"Break in series","5":"Break in series","6":"Break in series","7":"Break in series","8":"Break in series","9":"Break in series"},"items":{"food":{"price":873.47,"date":"2022"}}},
+SWE: {"name":"Sweden","cur":"SEK","year":2022,"survey":"ES - Salary Structure Statistics","pay":{"1":365.3,"2":262.1,"3":232.2,"4":184.2,"5":169.7,"6":163.6,"7":196.9,"8":183.7,"9":150.9},"items":{"bigmac":{"price":57,"date":"2022-07"},"food":{"price":30.78,"date":"2022"}}},
+CHE: {"name":"Switzerland","cur":"CHF","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":77.026,"2":61.414,"3":47.327,"4":40.757,"5":31.777,"6":26.275,"7":33.694,"8":35.593,"9":31.741},"items":{"bigmac":{"price":7.2,"date":"2025-07"},"food":{"price":3.48,"date":"2025"},"iphone":{"price":899,"date":"2026-12"}}},
+TZA: {"name":"Tanzania","cur":"TZS","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":11336.972,"2":8284.85,"3":5975.842,"4":2713.84,"5":1524.704,"6":2041.629,"7":1941.998,"8":2457.137,"9":1861.444},"items":{"food":{"price":2228.53,"date":"2025"}}},
+THA: {"name":"Thailand","cur":"THB","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":182.158,"2":189.256,"3":137.187,"4":99.115,"5":70.869,"6":53.569,"7":71.751,"8":74.949,"9":53.472},"items":{"bigmac":{"price":135,"date":"2025-07"},"food":{"price":61.75,"date":"2025"},"iphone":{"price":34900,"date":"2026-12"}}},
+TUN: {"name":"Tunisia","cur":"TND","year":2019,"survey":"LFS - National Population and Employment Survey","pay":{"1":7.762,"2":12.54,"3":4.907,"4":4.443,"5":3.497,"6":2.642,"7":3.104,"8":2.862,"9":2.83},"items":{"food":{"price":3.11,"date":"2019"}}},
+TUR: {"name":"Türkiye","cur":"TRY","year":2025,"survey":"LFS - Household Labour Force Survey","pay":{"1":418.395,"2":434.973,"3":284.449,"4":232.173,"5":161.917,"6":162.468,"7":179.202,"8":191.113,"9":163.119},"items":{"bigmac":{"price":225,"date":"2025-07"},"food":{"price":75.43,"date":"2025"},"tea":{"price":22.5,"date":"2026-05","note":"Highest price allowed at basic tea houses, Bursa","source":"Milli Gazete, on the Bursa coffee house chamber price list","url":"https://www.milligazete.com.tr/vatandasin-son-tesellisi-cay-ve-kahveye-zam-geldi"},"iphone":{"price":99999,"date":"2026-12"}}},
+UGA: {"name":"Uganda","cur":"UGX","year":2021,"survey":"LFS - National Labour Force Survey","pay":{"1":24421.277,"2":12277.63,"3":5656.527,"4":3494.597,"5":1559.953,"6":1238.392,"7":2261.811,"8":2740.676,"9":1137.037},"items":{"food":{"price":3873.96,"date":"2021"}}},
+GBR: {"name":"United Kingdom","cur":"GBP","year":2025,"survey":"LFS - Labour Force Survey","pay":{"1":29.571,"2":26.074,"3":21.642,"4":17.242,"5":14.892,"6":16.086,"7":17.793,"8":16.49,"9":13.074},"items":{"bigmac":{"price":5.09,"date":"2025-07"},"food":{"price":1.9,"date":"2025"},"tea":{"price":2.95,"date":"2026-11","note":"Typical price in 17 cafes","source":"Whito cafe price index","url":"https://whito.co.uk/cafes/uk-cafe-price-index/"},"iphone":{"price":899,"date":"2026-12"}}},
+USA: {"name":"United States","cur":"USD","year":2025,"survey":"LFS - Current Population Survey","pay":{"1":67.19,"2":62.045,"3":44.633,"4":30.567,"5":27.558,"6":21.747,"7":35.009,"8":34.14,"9":24.74},"flags":{"1":"Break in series","2":"Break in series","3":"Break in series","4":"Break in series","5":"Break in series","6":"Break in series","7":"Break in series","8":"Break in series","9":"Break in series"},"items":{"bigmac":{"price":6.01,"date":"2025-07"},"food":{"price":2.86,"date":"2025"},"tea":{"price":3.74,"date":"2024-03","note":"Average at restaurants using Toast, first quarter of 2024","source":"Toast","url":"https://pos.toasttab.com/news/most-popular-coffee-and-tea-drinks-toast-restaurant-trends-report"},"iphone":{"price":929,"date":"2026-12","note":"Before sales tax"}}},
+URY: {"name":"Uruguay","cur":"UYU","year":2024,"survey":"LFS - Continuous Household Survey Implantation","pay":{"1":891.595,"2":562.595,"3":407.297,"4":315.845,"5":205.254,"6":218.058,"7":265.238,"8":252.317,"9":192.608},"items":{"bigmac":{"price":285,"date":"2024-07"},"food":{"price":129.24,"date":"2024"}}},
+UZB: {"name":"Uzbekistan","cur":"UZS","year":2022,"survey":"OE - Official Estimates","pay":{"1":43571.235,"2":28506.76,"3":23342.35,"4":22595.007,"5":12559.175,"6":13954.406,"7":21936.894,"8":21809.763,"9":12516.034},"items":{"food":{"price":13558.61,"date":"2022"}}},
+VNM: {"name":"Vietnam","cur":"VND","year":2024,"survey":"LFS - Labour Force Survey","pay":{"1":79178.886,"2":67720.257,"3":53485.49,"4":48785.315,"5":37305.164,"6":34111.253,"7":40716.887,"8":42600.734,"9":33879.476},"items":{"bigmac":{"price":76000,"date":"2024-07"},"food":{"price":32160.32,"date":"2024"}}},
+ZMB: {"name":"Zambia","cur":"ZMW","year":2024,"survey":"LFS - Labour Force Survey","pay":{"1":77.479,"2":46.255,"3":44.442,"4":31.258,"5":19.119,"6":11.338,"7":24.126,"8":19.064,"9":13.842},"items":{"food":{"price":30.1,"date":"2024"}}}
+} };
+</script>
+<script>
+// All the sums behind Chai Clock. No page code here, so it can be tested on its own.
+(() => {
+  const JOBS = {
+    1: { list: 'manager', one: 'A manager', eg: 'Shop managers, directors, senior officials' },
+    2: { list: 'nurse, teacher or other professional', one: 'A nurse, teacher or other professional', eg: 'Nurses, teachers, doctors, engineers, accountants' },
+    3: { list: 'technician', one: 'A technician', eg: 'Lab technicians, assistant nurses, site supervisors' },
+    4: { list: 'office clerk', one: 'An office clerk', eg: 'Clerks, receptionists, data entry workers' },
+    5: { list: 'shop, kitchen or care worker', one: 'A shop, kitchen or care worker', eg: 'Shop assistants, cooks, waiters, carers, guards' },
+    6: { list: 'skilled farm worker', one: 'A skilled farm worker', eg: 'Crop and animal farmers, gardeners, fishers' },
+    7: { list: 'builder or craft worker', one: 'A builder or craft worker', eg: 'Builders, electricians, tailors, bakers, mechanics' },
+    8: { list: 'driver or machine operator', one: 'A driver or machine operator', eg: 'Drivers, factory machine operators, assemblers' },
+    9: { list: 'cleaner or labourer', one: 'A cleaner or labourer', eg: 'Cleaners, helpers, building and farm labourers' },
+  };
+  const ITEMS = {
+    tea: { list: 'a cup of tea', plural: 'cups of tea' },
+    bigmac: { list: 'a Big Mac', plural: 'Big Macs' },
+    food: { list: 'a day of healthy food', plural: 'days of healthy food' },
+    iphone: { list: 'an iPhone 17', plural: 'iPhones' },
+    own: { list: 'something else', plural: 'of them' },
+  };
+  const WORKDAY = 8 * 60;
+
+  // Minutes of work = price / pay per hour x 60
+  function minutes(price, hourlyPay) {
+    return price > 0 && hourlyPay > 0 ? (price / hourlyPay) * 60 : null;
+  }
+  function minutesFor(country, job, item, ownPrice) {
+    if (!country) return null;
+    const price = item === 'own' ? ownPrice : country.items[item]?.price;
+    return minutes(price, country.pay[job]);
+  }
+  // Rounded on purpose: the data is not exact to the second.
+  function duration(min) {
+    if (min == null || !isFinite(min)) return '';
+    if (min < 1) return `${Math.max(1, Math.round(min * 60))} sec`;
+    if (min < 9.95) return `${+min.toFixed(1)} min`;
+    const m = Math.round(min);
+    if (m < 60) return `${m} min`;
+    if (m < 2 * WORKDAY) return m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+    const d = min / WORKDAY;
+    return `${d < 9.95 ? +d.toFixed(1) : Math.round(d).toLocaleString('en')} working days`;
+  }
+  function ranking(countries, job, item) {
+    return Object.entries(countries)
+      .map(([id, c]) => ({ id, name: c.name, year: c.year, min: minutesFor(c, job, item) }))
+      .filter(r => r.min != null)
+      .sort((a, b) => a.min - b.min);
+  }
+  const available = (countries, job, item) => Object.keys(countries)
+    .filter(id => countries[id].pay[job] && (item === 'own' || countries[id].items[item]));
+  function compare(minA, minB) {
+    if (minA == null || minB == null) return null;
+    const slow = Math.max(minA, minB), fast = Math.min(minA, minB);
+    return { slow, fast, ratio: slow / fast, faster: minA === minB ? null : minA < minB ? 'a' : 'b' };
+  }
+  const times = r => r < 1.05 ? 'about the same' : r < 9.95 ? `${+r.toFixed(1)} times` : `${Math.round(r)} times`;
+
+  globalThis.ChaiClock = { JOBS, ITEMS, WORKDAY, minutes, minutesFor, duration, ranking, available, compare, times };
+})();
+</script>
+<script>
+(() => {
+  const { countries: C } = globalThis.CHAI_DATA, K = globalThis.ChaiClock;
+  const $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const RUN_MS = 7000;
+  const S = { job: '9', item: 'tea', a: 'IND', b: 'GBR', pa: null, pb: null };
+  const FALLBACK = ['IND', 'GBR', 'USA', 'BRA', 'PHL'];
+  let raf = 0, showAll = false;
+
+  // ---- drawing -------------------------------------------------------------
+  // Each item is a shape that fills from the bottom while the person works.
+  const SHAPES = { // x, y, w, h describe the area that fills
+    tea: { d: 'M0 0H46L39 62H7Z', h: 62, w: 46, extra: '' },
+    bigmac: { d: 'M2 22C2 4 52 4 52 22ZM0 27H54V34H0ZM3 39H51V46Q51 52 45 52H9Q3 52 3 46Z', h: 52, w: 54, extra: '' },
+    food: { d: 'M0 26H60Q58 52 30 52T0 26ZM8 21Q12 4 26 12Q36 -2 46 11Q54 12 53 21Z', h: 52, w: 60, extra: '' },
+    iphone: { d: 'M6 0H30Q36 0 36 6V62Q36 68 30 68H6Q0 68 0 62V6Q0 0 6 0Z', h: 68, w: 36, extra: '<path class="ol" d="M13 7H23"/>' },
+    own: { d: 'M0 14H50V54H0Z', h: 54, w: 50, extra: '<path class="ol" d="M14 14V9Q14 0 25 0T36 9V14"/>' },
+  };
+  const TOOLS = { // what is in the worker's hand, drawn from the hand outwards
+    1: '<path class="tool" d="M-4 2H30V26H-4Z"/><path class="ol" d="M7 2V-4H19V2M-4 2H30V26H-4Z"/>',
+    2: '<path class="tool" d="M0 -20H24V12H0Z"/><path class="ol" d="M0 -20H24V12H0ZM6 -11H18M6 -4H18M6 3H13"/>',
+    3: '<path class="fill" d="M4 -2H20L24 10H0Z"/><path class="ol" d="M8 -22V-8L0 10H24L16 -8V-22M5 -22H19"/>',
+    4: '<path class="tool" d="M-8 2H34V10H-8Z"/><path class="ol" d="M-8 2H34V10H-8Z"/>',
+    5: '<path class="stick" d="M0 0L26 4"/><path class="tool" d="M22 -2H50V6Q50 18 36 18T22 6Z"/><path class="ol" d="M22 -2H50V6Q50 18 36 18T22 6Z"/>',
+    6: '<path class="stick" d="M-10 -20L22 42"/><path class="tool" d="M16 38L38 30L36 44Z"/><path class="ol" d="M16 38L38 30L36 44Z"/>',
+    7: '<path class="stick" d="M0 4L16 -20"/><path class="tool" d="M4 -28L16 -34L30 -20L22 -12Z"/><path class="ol" d="M4 -28L16 -34L30 -20L22 -12Z"/>',
+    8: '<circle class="ol" cx="16" cy="0" r="18" style="stroke-width:6"/><path class="ol" d="M-2 0H34M16 0V18"/>',
+    9: '<path class="stick" d="M-10 -34L22 40"/><path class="tool" d="M10 42L32 34L44 56H12Z"/><path class="ol" d="M10 42L32 34L44 56H12Z"/>',
+  };
+  const shape = (item, side) => {
+    const s = SHAPES[item], x = 232 - s.w / 2, y = 128 - s.h;
+    return `<g transform="translate(${x} ${y})"><clipPath id="clip${side}"><rect id="level${side}" x="-4" y="${s.h}" width="${s.w + 8}" height="${s.h + 4}"/></clipPath>
+      <path class="fill" d="${s.d}" clip-path="url(#clip${side})"/><path class="ol" d="${s.d}"/>${s.extra}</g>`;
+  };
+  const scene = side => `<svg class="scene" viewBox="0 0 280 170" role="img" aria-label="${K.JOBS[S.job].one} at work, and ${K.ITEMS[S.item].list} filling up as they earn it">
+    <path class="wood" d="M184 128H280V136H184ZM194 136H202V168H194ZM262 136H270V168H262Z"/>
+    ${shape(S.item, side)}
+    <path class="legs" d="M67 122L60 163M87 122L94 163"/>
+    <path class="shirt" d="M56 72Q56 58 77 58T98 72V126H56Z"/>
+    <circle class="skin" cx="77" cy="37" r="17"/><path class="hair" d="M59 36Q58 16 78 16T96 33Q86 34 82 27Q74 36 59 36Z"/>
+    <g id="arm${side}"><path class="limb" d="M80 74L104 96L128 92"/><g transform="translate(130 90)">${TOOLS[S.job]}</g></g></svg>`;
+  const mini = () => `<svg viewBox="-3 -3 ${SHAPES[S.item].w + 6} ${SHAPES[S.item].h + 6}" aria-hidden="true"><path style="fill:var(--earned)" d="${SHAPES[S.item].d}"/></svg>`;
+
+  // ---- choices -------------------------------------------------------------
+  const options = (el, list, value) => { el.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); el.value = value; };
+  const mins = side => K.minutesFor(C[S[side]], S.job, S.item, S['p' + side]);
+  const lower = s => s[0].toLowerCase() + s.slice(1);
+  const place = id => /^(United|Netherlands|Philippines|Bahamas|Maldives|Gambia)/.test(C[id].name) ? 'the ' + C[id].name : C[id].name;
+
+  function lanes() {
+    const ok = K.available(C, S.job, S.item).sort((x, y) => C[x].name.localeCompare(C[y].name));
+    for (const side of ['a', 'b']) {
+      const other = S[side === 'a' ? 'b' : 'a'];
+      if (!ok.includes(S[side])) S[side] = FALLBACK.find(id => ok.includes(id) && id !== other) ?? ok.find(id => id !== other) ?? ok[0];
+    }
+    if (S.a === S.b) S.b = FALLBACK.find(id => ok.includes(id) && id !== S.a);
+    for (const side of ['a', 'b']) {
+      const U = side.toUpperCase();
+      $('lane' + U).innerHTML = `<select id="c${U}" aria-label="${side === 'a' ? 'First' : 'Second'} country"></select>${scene(U)}<p class="need" id="need${U}"></p><div class="got" id="got${U}"></div>`;
+      options($('c' + U), ok.map(id => [id, C[id].name]), S[side]);
+      $('c' + U).onchange = e => { S[side] = e.target.value; S['p' + side] = null; update(); $('c' + U)?.focus(); };
+    }
+  }
+
+  function sentence() {
+    const a = mins('a'), b = mins('b'), k = K.compare(a, b), J = K.JOBS[S.job], I = K.ITEMS[S.item];
+    if (!k) return S.item === 'own' ? 'Type both prices to start.' : 'There is no figure for this choice.';
+    const thing = S.item === 'own' ? 'to pay for it' : 'for ' + I.list;
+    let s = `${J.one} in ${place(S.a)} works ${K.duration(a)} ${thing}. In ${place(S.b)} it takes ${K.duration(b)}.`;
+    if (k.ratio >= 1.05) s += ` That is ${K.times(k.ratio)} as long in ${place(k.faster === 'a' ? S.b : S.a)}.`;
+    else s += ' That is about the same.';
+    return s;
+  }
+
+  // ---- the race ------------------------------------------------------------
+  function draw(p) { // p goes from 0 to 1, where 1 is when the slower person has earned it
+    const k = K.compare(mins('a'), mins('b'));
+    for (const side of ['a', 'b']) {
+      const U = side.toUpperCase(), m = mins(side), h = SHAPES[S.item].h;
+      const done = k && m ? (k.slow * p) / m + 1e-9 : 0, whole = Math.floor(done);
+      // Many fills a second would flicker, so a very fast worker simply shows a full one.
+      const fast = k && m && k.slow / m > 12;
+      const level = p >= 1 || (fast && whole) ? 1 : done - whole;
+      $('level' + U).setAttribute('y', h * (1 - level));
+      const n = Math.min(whole, 12);
+      const key = n + '|' + whole; if ($('got' + U).dataset.k !== key) { $('got' + U).dataset.k = key; $('got' + U).innerHTML = whole ? mini().repeat(whole > 12 ? 1 : n) + (whole > 12 ? `<span>× ${whole.toLocaleString('en')}</span>` : '') : ''; }
+      const swing = p > 0 && p < 1 ? Math.sin(p * RUN_MS / 130) * 7 : 0;
+      $('arm' + U).setAttribute('transform', `rotate(${swing.toFixed(2)} 80 74)`);
+    }
+    $('hand').setAttribute('transform', `rotate(${(p * 360).toFixed(1)} 60 60)`);
+    $('elapsed').textContent = k ? (p > 0 ? K.duration(k.slow * p) : '0 min') : '–';
+  }
+  function run(asked) { // asked is true when someone presses the button, even if their device prefers less motion
+    cancelAnimationFrame(raf);
+    const k = K.compare(mins('a'), mins('b'));
+    if (!k) return draw(0);
+    if (still.matches && !asked) return draw(1);
+    let t0; draw(0);
+    raf = requestAnimationFrame(function step(t) { t0 ??= t; const p = Math.min(1, (t - t0) / RUN_MS); draw(p); if (p < 1) raf = requestAnimationFrame(step); });
+  }
+
+  // ---- everything below the race -------------------------------------------
+  function rank() {
+    const r = S.item === 'own' ? [] : K.ranking(C, S.job, S.item);
+    $('rankWrap').hidden = !r.length; if (!r.length) return;
+    const max = r.at(-1).min, short = r.length <= 14, all = showAll || short;
+    $('rankTitle').textContent = `${K.ITEMS[S.item].list[0].toUpperCase() + K.ITEMS[S.item].list.slice(1)} around the world`;
+    $('rankNote').textContent = `Work time for ${lower(K.JOBS[S.job].one)}, shortest first. ` + (S.item === 'tea' ? `Only ${r.length} countries have a tea price with a source I could check. For anywhere else, choose “something else” above and type the price.` : 'Choose a country to put it in the race.');
+    const keep = (x, i) => all || i < 5 || i >= r.length - 5 || x.id === S.a || x.id === S.b;
+    let html = '', skipped = 0;
+    r.forEach((x, i) => {
+      if (!keep(x, i)) { skipped++; return; }
+      if (skipped) { html += `<li class="gap">${skipped} more</li>`; skipped = 0; }
+      const cls = x.id === S.a ? 'isa' : x.id === S.b ? 'isb' : '';
+      html += `<li class="${cls}"><button type="button" data-id="${x.id}" title="${x.name}, ${x.year} pay"><span class="who">${x.name}</span><span class="barbox"><span class="bar" style="width:calc((100% - 8.5rem) * ${(x.min / max).toFixed(4)})"></span><span class="val">${K.duration(x.min)}</span></span></button></li>`;
+    });
+    $('rank').innerHTML = html;
+    $('more').hidden = short; $('more').textContent = showAll ? 'Show fewer' : `Show all ${r.length} countries`;
+  }
+  const money = (v, cur) => `${v.toLocaleString('en', { maximumFractionDigits: 2 })} ${cur}`;
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const when = d => { const [y, m] = d.split('-'); return m ? `${MONTHS[m - 1]} ${y}` : y; };
+  function sources() {
+    const cell = (side, f) => `<td>${f(C[S[side]], S[side], side)}</td>`;
+    const row = (t, f) => `<tr><th scope="row">${t}</th>${cell('a', f)}${cell('b', f)}</tr>`;
+    $('srcA').textContent = C[S.a].name; $('srcB').textContent = C[S.b].name;
+    const names = { bigmac: 'The Economist', food: 'World Bank', iphone: 'Apple online store' };
+    $('src').innerHTML = row('Pay per hour', c => `${money(c.pay[S.job], c.cur)}<small>${c.year}, ${c.survey.replace(/^[A-Z-]+ - /, '')}${c.flags?.[S.job] ? '. The survey method changed that year' : ''}</small>`)
+      + row('Price', (c, id, side) => {
+        if (S.item === 'own') return S['p' + side] ? `${money(S['p' + side], c.cur)}<small>Typed by you</small>` : 'Not typed yet';
+        const i = c.items[S.item], src = i.url ? `<a href="${i.url}">${i.source}</a>` : names[S.item];
+        return `${money(i.price, c.cur)}<small>${when(i.date)}, ${src}${i.note ? '. ' + i.note : ''}</small>`;
+      })
+      + row('Work time', (c, id, side) => K.duration(mins(side)) || 'Not known yet');
+  }
+
+  function texts() {
+    for (const side of ['a', 'b']) { const m = mins(side); $('need' + side.toUpperCase()).innerHTML = m ? `${K.duration(m)}<small>for ${S.item === 'own' ? 'one' : K.ITEMS[S.item].list}</small>` : ''; }
+    $('result').textContent = sentence();
+    const ya = C[S.a].year, yb = C[S.b].year;
+    $('years').hidden = Math.abs(ya - yb) < 3; $('years').textContent = `These figures are years apart: ${C[S.a].name} ${ya}, ${C[S.b].name} ${yb}. Each country’s pay and price do match in time.`;
+    sources();
+    const q = new URLSearchParams({ job: S.job, item: S.item, a: S.a, b: S.b }); if (S.item === 'own') { if (S.pa) q.set('pa', S.pa); if (S.pb) q.set('pb', S.pb); }
+    try { history.replaceState(null, '', '#' + q); } catch { /* fine when opened as a file */ }
+  }
+  function update() {
+    lanes();
+    $('eg').textContent = `This group: ${lower(K.JOBS[S.job].eg)}.`;
+    $('own').hidden = S.item !== 'own';
+    for (const U of ['A', 'B']) { const id = S[U.toLowerCase()]; $('ownName' + U).textContent = place(id); $('ownCur' + U).textContent = C[id].cur; $('own' + U).value = S['p' + U.toLowerCase()] ?? ''; }
+    texts(); rank(); run();
+  }
+
+  // ---- picture to share ----------------------------------------------------
+  function picture() {
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const g = c.getContext('2d');
+    const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), font = (w, s) => `${w} ${s}px ${v('--sign')}`;
+    g.fillStyle = v('--ground'); g.fillRect(0, 0, 1200, 630);
+    const wrap = (t, x, y, w, lh) => { let l = ''; for (const word of t.split(' ')) { if (g.measureText(l + word).width > w && l) { g.fillText(l.trim(), x, y); y += lh; l = ''; } l += word + ' '; } g.fillText(l.trim(), x, y); return y; };
+    g.fillStyle = v('--ink'); g.font = font(700, 50);
+    const thing = S.item === 'own' ? 'the same thing' : K.ITEMS[S.item].list;
+    let y = wrap(`${K.JOBS[S.job].one} works this long for ${thing}`, 70, 105, 1060, 60) + 85;
+    const k = K.compare(mins('a'), mins('b'));
+    for (const side of ['a', 'b']) {
+      const m = mins(side); g.fillStyle = v('--ink'); g.font = font(600, 34); g.fillText(C[S[side]].name, 70, y);
+      g.fillStyle = v('--' + side); g.fillRect(70, y + 18, Math.max(4, 700 * m / k.slow), 56);
+      g.fillStyle = v('--ink'); g.font = font(700, 46); g.fillText(K.duration(m), 90 + Math.max(4, 700 * m / k.slow), y + 62); y += 145;
+    }
+    g.fillStyle = v('--soft'); g.font = font(400, 24); g.fillText(`Chai Clock. Average pay from ILOSTAT, ${C[S.a].year} and ${C[S.b].year}.`, 70, 590);
+    return c;
+  }
+  let sayTimer; const say = t => { $('said').textContent = t; clearTimeout(sayTimer); sayTimer = setTimeout(() => $('said').textContent = '', 4000); };
+
+  // ---- start ---------------------------------------------------------------
+  function readLink() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (Object.hasOwn(K.JOBS, q.get('job') ?? '')) S.job = q.get('job');
+    if (Object.hasOwn(K.ITEMS, q.get('item') ?? '')) S.item = q.get('item');
+    for (const s of ['a', 'b']) { if (Object.hasOwn(C, q.get(s) ?? '')) S[s] = q.get(s); const p = +q.get('p' + s); S['p' + s] = p > 0 && isFinite(p) ? p : null; }
+  }
+  readLink();
+  options($('job'), [9, 5, 8, 7, 6, 4, 3, 2, 1].map(j => [j, K.JOBS[j].list]), S.job);
+  options($('item'), Object.entries(K.ITEMS).map(([i, x]) => [i, x.list]), S.item);
+  $('ticks').innerHTML = Array.from({ length: 12 }, (_, i) => `<line x1="60" y1="11" x2="60" y2="${i % 3 ? 15 : 19}" transform="rotate(${i * 30} 60 60)"/>`).join('');
+  $('job').onchange = e => { S.job = e.target.value; update(); };
+  $('item').onchange = e => { S.item = e.target.value; showAll = false; update(); };
+  $('own').onsubmit = e => e.preventDefault();
+  for (const U of ['A', 'B']) $('own' + U).oninput = e => { const v = +e.target.value; S['p' + U.toLowerCase()] = v > 0 ? v : null; texts(); run(); };
+  document.querySelector('.top a').onclick = e => { e.preventDefault(); $('data').scrollIntoView(); };
+  $('again').onclick = () => { // on a small screen the race sits above the button, so bring it into view first
+    const box = document.querySelector('.stage'), r = box.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center' });
+    run(true);
+  };
+  $('more').onclick = () => { showAll = !showAll; rank(); };
+  $('rank').onclick = e => { const id = e.target.closest('button')?.dataset.id; if (!id || id === S.a || id === S.b) return; S.b = id; update(); document.querySelector('.stage').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); };
+  $('link').onclick = async () => { if (!location.protocol.startsWith('http')) return say('Links work once this page is online'); try { await navigator.clipboard.writeText(location.href); say('Link copied'); } catch { say('Copy the address from the top of your browser'); } };
+  $('picture').onclick = () => { if (!K.compare(mins('a'), mins('b'))) return say('Type both prices first'); picture().toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'chai-clock.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say('Picture saved to your downloads'); }); };
+  addEventListener('hashchange', () => { const before = JSON.stringify(S); readLink(); if (JSON.stringify(S) !== before) { $('job').value = S.job; $('item').value = S.item; update(); } });
+  update();
+  globalThis.__chai = { state: S, draw, picture }; // used by the browser checks
+})();
+</script>
+</body>
+</html>
