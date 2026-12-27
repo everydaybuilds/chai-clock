@@ -1,0 +1,113 @@
+{
+  "tea": {
+    "about": "One ordinary cup of tea bought from a stall, tea house or cafe. Add a country only with a dated source.",
+    "prices": {
+      "IND": {
+        "price": 15,
+        "cur": "INR",
+        "date": "2026-03",
+        "note": "Roadside cutting chai, Delhi and Noida",
+        "source": "Business Today",
+        "url": "https://www.businesstoday.in/latest/trends/story/fuel-shock-reaches-the-chai-stall-delhi-vendors-hike-tea-prices-as-lpg-costs-surge-amid-west-asia-crisis-521281-2026-03-18"
+      },
+      "PAK": {
+        "price": 62.65,
+        "cur": "PKR",
+        "date": "2025-11",
+        "note": "Prepared tea, national average",
+        "source": "Pakistan Bureau of Statistics",
+        "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_19.11.2026.pdf"
+      },
+      "GBR": {
+        "price": 2.95,
+        "cur": "GBP",
+        "date": "2026-11",
+        "note": "Typical price in 17 cafes",
+        "source": "Whito cafe price index",
+        "url": "https://whito.co.uk/cafes/uk-cafe-price-index/"
+      },
+      "USA": {
+        "price": 3.74,
+        "cur": "USD",
+        "date": "2024-03",
+        "note": "Average at restaurants using Toast, first quarter of 2024",
+        "source": "Toast",
+        "url": "https://pos.toasttab.com/news/most-popular-coffee-and-tea-drinks-toast-restaurant-trends-report"
+      },
+      "TUR": {
+        "price": 22.5,
+        "cur": "TRY",
+        "date": "2026-05",
+        "note": "Highest price allowed at basic tea houses, Bursa",
+        "source": "Milli Gazete, on the Bursa coffee house chamber price list",
+        "url": "https://www.milligazete.com.tr/vatandasin-son-tesellisi-cay-ve-kahveye-zam-geldi"
+      }
+    }
+  },
+  "iphone": {
+    "about": "iPhone 17, 256 GB, bought outright from Apple's own online store, read on 26 December 2026.",
+    "prices": {
+      "IND": {
+        "price": 99900,
+        "cur": "INR",
+        "date": "2026-12"
+      },
+      "GBR": {
+        "price": 899,
+        "cur": "GBP",
+        "date": "2026-12"
+      },
+      "USA": {
+        "price": 929,
+        "cur": "USD",
+        "date": "2026-12",
+        "note": "Before sales tax"
+      },
+      "FRA": {
+        "price": 1119,
+        "cur": "EUR",
+        "date": "2026-12"
+      },
+      "PRT": {
+        "price": 1139,
+        "cur": "EUR",
+        "date": "2026-12"
+      },
+      "CHE": {
+        "price": 899,
+        "cur": "CHF",
+        "date": "2026-12"
+      },
+      "TUR": {
+        "price": 99999,
+        "cur": "TRY",
+        "date": "2026-12"
+      },
+      "MEX": {
+        "price": 21999,
+        "cur": "MXN",
+        "date": "2026-12"
+      },
+      "BRA": {
+        "price": 8299,
+        "cur": "BRL",
+        "date": "2026-12"
+      },
+      "THA": {
+        "price": 34900,
+        "cur": "THB",
+        "date": "2026-12"
+      },
+      "PHL": {
+        "price": 69990,
+        "cur": "PHP",
+        "date": "2026-12"
+      },
+      "VNM": {
+        "price": 28999000,
+        "cur": "VND",
+        "date": "2026-12"
+      }
+    }
+  }
+}
