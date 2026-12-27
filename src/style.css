@@ -1,0 +1,51 @@
+:root{--ground:#EDF3EF;--panel:#fff;--ink:#14261F;--soft:#4C6158;--line:#C6D4CC;--a:#B3315A;--b:#1668B0;--earned:#C4702F;--skin:#8A5A3C;--hair:#2A1B14;--legs:#4C6158;--quiet:#9DB0A6;
+--sign:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;--body:system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ground:#12211C;--panel:#1A2D26;--ink:#EAF2ED;--soft:#A9BDB3;--line:#35493F;--a:#D9517F;--b:#4A97DB;--earned:#D9853F;--skin:#B07D5B;--hair:#5A3D2E;--legs:#7F978B;--quiet:#5F766B;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.55 var(--body)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;max-width:68rem;margin:auto;padding:1.1rem 1.25rem}
+.mark{font:700 1.15rem var(--sign)}a{color:inherit;text-underline-offset:.2em}.top a{font-size:.9rem;color:var(--soft)}
+main{max-width:68rem;margin:auto;padding:0 1.25rem 4rem}
+.ask{font:600 clamp(1.7rem,4.6vw,3.1rem)/1.28 var(--sign);margin:1.4rem 0 .5rem;text-wrap:balance}
+.pick{display:inline-block;max-width:100%;position:relative}
+.pick select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px solid currentColor;padding:0 1.1em 0 0;max-width:100%;appearance:none;cursor:pointer;border-radius:0;text-overflow:ellipsis;field-sizing:content}
+.pick::after{content:"";position:absolute;right:.15em;top:50%;border:.2em solid transparent;border-top:.27em solid currentColor;pointer-events:none}
+option{background:var(--panel);color:var(--ink);font-size:1rem}
+.eg{color:var(--soft);margin:0 0 1.6rem}
+.own{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:end;margin:0 0 1.5rem}.own p{flex-basis:100%;margin:0}
+.own label{font-size:.9rem;color:var(--soft)}.money{display:flex;align-items:baseline;gap:.4rem;color:var(--ink)}
+.own input{font:600 1.2rem var(--sign);width:9rem;padding:.35rem .6rem;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:inherit}
+.stage{display:grid;grid-template-columns:1fr 11rem 1fr;background:var(--panel);border-radius:14px;overflow:hidden}
+.lane{padding:1.25rem 1.25rem 1rem;min-width:0;display:flex;flex-direction:column}.lane.a{--me:var(--a)}.lane.b{--me:var(--b)}
+.lane select{font:600 1.15rem var(--sign);color:var(--ink);background:transparent;border:0;border-bottom:3px solid var(--me);padding:.3rem 0;width:100%;cursor:pointer;min-height:44px}
+.scene{width:100%;display:block;margin-top:.5rem}
+.need{font:700 clamp(1.5rem,3.4vw,2.4rem)/1.1 var(--sign);margin:.6rem 0 0;font-variant-numeric:tabular-nums}
+.need small{display:block;font:400 .9rem/1.4 var(--body);color:var(--soft);margin-top:.25rem}
+.got{min-height:2.6rem;margin-top:.6rem;display:flex;flex-wrap:wrap;gap:3px;align-items:center;font:600 1rem var(--sign)}.got svg{width:19px;height:22px}
+.dial{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem .5rem}
+.dial svg{width:7.5rem}.face{fill:var(--ground);stroke:var(--ink);stroke-width:3}.ticks line{stroke:var(--soft);stroke-width:2}.hand{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.pin{fill:var(--ink)}
+.dial output{font:700 1.3rem/1.2 var(--sign);margin-top:.6rem;font-variant-numeric:tabular-nums}.cap{font-size:.82rem;color:var(--soft)}
+.ol{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.limb{fill:none;stroke:var(--skin);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.skin{fill:var(--skin)}.hair{fill:var(--hair)}.legs{fill:none;stroke:var(--legs);stroke-width:11;stroke-linecap:round}.shirt{fill:var(--me)}.fill{fill:var(--earned)}.wood{fill:var(--line)}.tool{fill:var(--quiet)}.stick{stroke:var(--soft);stroke-width:5;stroke-linecap:round;fill:none}
+.result{font:600 clamp(1.15rem,2.4vw,1.6rem)/1.4 var(--sign);margin:1.5rem 0 1rem;max-width:46rem;min-height:2.8em;text-wrap:pretty}
+.years{color:var(--soft);margin:-.4rem 0 1rem;max-width:44rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+button{font:600 1rem var(--body);min-height:44px;padding:.5rem 1.1rem;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--ground)}button:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+h2{font:700 clamp(1.4rem,3vw,2rem)/1.2 var(--sign);margin:3.5rem 0 .4rem;text-wrap:balance}h3{font:700 1.1rem var(--sign);margin:0 0 .25rem}
+.note{color:var(--soft);margin:0 0 1rem;max-width:44rem}
+#rank{list-style:none;margin:0 0 1rem;padding:0}
+#rank button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:11.5rem 1fr;gap:.8rem;align-items:center;width:100%;min-height:32px;cursor:pointer;border-radius:4px}
+#rank button:hover{background:var(--panel)}#rank button:focus-visible{outline:3px solid var(--b)}
+.who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barbox{display:flex;align-items:center;gap:.5rem;min-width:0}
+.bar{height:14px;background:var(--quiet);border-radius:0 4px 4px 0;min-width:2px;flex:none}.val{white-space:nowrap;font:600 .95rem var(--sign);font-variant-numeric:tabular-nums}
+.isa .bar{background:var(--a)}.isb .bar{background:var(--b)}.isa .who,.isb .who{font-weight:700}
+.gap{color:var(--soft);font-size:.9rem;padding:.4rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0 2rem}th,td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tbody th{font-weight:400;color:var(--soft);width:22%}td small{display:block;color:var(--soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 2.5rem}.cols p{margin:0}.credit{margin-top:2rem;font-size:.9rem;color:var(--soft);max-width:60rem}
+@media (max-width:44rem){
+ .stage{grid-template-columns:1fr 1fr}.dial{grid-column:1/-1;grid-row:1;flex-direction:row;gap:.7rem;padding:.9rem 1rem 0}.dial svg{width:3.2rem}.dial output{margin:0}
+ .lane{padding:.6rem .8rem 1rem}.lane select{font-size:1.05rem}.need small{font-size:.82rem}
+ #rank button{grid-template-columns:7.2rem 1fr}.cols{grid-template-columns:1fr}
+}

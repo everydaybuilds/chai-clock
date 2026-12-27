@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai Clock: how long do you work for a cup of tea?</title>
+<meta name="description" content="Pick a job and two countries, and watch two people work until each can afford the same thing. Built on official pay data for 104 countries.">
+<meta property="og:title" content="Chai Clock: how long do you work for a cup of tea?">
+<meta property="og:description" content="Pick a job and two countries, and watch two people work until each can afford the same thing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://everydaybuilds.github.io/chai-clock/">
+<meta property="og:image" content="https://everydaybuilds.github.io/chai-clock/docs/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two people at work, one in India and one in the United Kingdom, each earning a Big Mac">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://everydaybuilds.github.io/chai-clock/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 5h18l-3 23H10z' fill='%23B5561C'/><path d='M7 5h18l-.8 6H7.8z' fill='%23EDF3EF'/><path d='M7 5h18l-3 23H10z' fill='none' stroke='%2314261F' stroke-width='2.5' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><span class="mark">Chai Clock</span><a href="#data">Where the numbers come from</a></header>
+<noscript><p style="padding:1rem 1.5rem;font-weight:700">Scripts are turned off here, so the clock can’t run. Open this page in Chrome, Edge, Firefox or Safari.</p></noscript>
+<main>
+  <h1 class="ask">How long does a <span class="pick"><select id="job" aria-label="Job"></select></span> work to buy <span class="pick"><select id="item" aria-label="Item"></select></span>?</h1>
+  <p class="eg" id="eg"></p>
+
+  <form class="own" id="own" hidden>
+    <p>Type what it costs in each place, in local money.</p>
+    <label>Price in <span id="ownNameA"></span> <span class="money"><input id="ownA" type="number" inputmode="decimal" min="0" step="any"><b id="ownCurA"></b></span></label>
+    <label>Price in <span id="ownNameB"></span> <span class="money"><input id="ownB" type="number" inputmode="decimal" min="0" step="any"><b id="ownCurB"></b></span></label>
+  </form>
+
+  <section class="stage" aria-label="Two people at work">
+    <div class="lane a" id="laneA"></div>
+    <div class="dial">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="face" cx="60" cy="60" r="54"/><g class="ticks" id="ticks"></g><line id="hand" class="hand" x1="60" y1="66" x2="60" y2="18"/><circle class="pin" cx="60" cy="60" r="4"/></svg>
+      <output id="elapsed">0 min</output><span class="cap">of work so far</span>
+    </div>
+    <div class="lane b" id="laneB"></div>
+  </section>
+
+  <p class="result" id="result" aria-live="polite"></p>
+  <p class="years" id="years" hidden></p>
+  <div class="actions"><button id="again" type="button" class="main">Play the race</button><button id="link" type="button">Copy link</button><button id="picture" type="button">Save picture</button><span id="said" role="status"></span></div>
+
+  <section class="rank" id="rankWrap">
+    <h2 id="rankTitle"></h2>
+    <p class="note" id="rankNote"></p>
+    <ol id="rank"></ol>
+    <button id="more" type="button"></button>
+  </section>
+
+  <section class="data" id="data">
+    <h2>Where the numbers come from</h2>
+    <table><thead><tr><th scope="col"></th><th scope="col" id="srcA"></th><th scope="col" id="srcB"></th></tr></thead><tbody id="src"></tbody></table>
+    <div class="cols">
+      <div><h3>The sum</h3><p>Minutes of work = price ÷ hourly pay × 60. Pay is the average for employees in that job group, usually before tax. A working day here means 8 hours. Price and pay are never more than one year apart.</p></div>
+      <div><h3>Jobs are groups</h3><p>Official figures don’t split nurses from teachers, so they share one group with other professionals. Your own pay may be far from the average.</p></div>
+      <div><h3>Self-employed people are missing</h3><p>These figures cover employees only. In many countries most street sellers, farmers and day workers aren’t counted, and they often earn less.</p></div>
+      <div><h3>Years differ</h3><p>Some countries last reported pay in 2018. Compare two countries from different years with care.</p></div>
+    </div>
+    <p class="credit">Pay: <a href="https://ilostat.ilo.org/">ILOSTAT, International Labour Organization</a> (CC BY 4.0). Big Mac: <a href="https://github.com/TheEconomist/big-mac-data">The Economist, Big Mac index</a> (CC BY 4.0). Healthy food: <a href="https://databank.worldbank.org/source/food-prices-for-nutrition">World Bank, Food Prices for Nutrition</a> (CC BY 4.0), the lowest cost of a healthy diet for one person for one day. iPhone: Apple’s own online stores. Tea: each source is listed in the table above. Not connected with McDonald’s, Apple or any of these organisations.</p>
+    <p class="credit">Made by <a href="https://github.com/everydaybuilds">everydaybuilds</a>. Free and open: <a href="https://github.com/everydaybuilds/chai-clock">see the code, or give it a star, on GitHub</a>. Know the price of tea where you live? <a href="https://github.com/everydaybuilds/chai-clock/issues/new?template=tea-price.yml">Add your country</a>.</p>
+  </section>
+</main>
+<script src="../data/data.js"></script>
+<script src="clock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
