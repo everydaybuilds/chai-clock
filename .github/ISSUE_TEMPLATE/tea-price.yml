@@ -1,0 +1,36 @@
+name: Add a tea price
+description: Tell us what a cup of tea costs where you live
+title: "Tea price: "
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Price of one ordinary cup of tea, in local money
+      placeholder: 15 rupees
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Month and year of the price
+      placeholder: March 2026
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to a source anyone can open
+      description: A news report, an official price list or a cafe menu. Prices without a source can't be added.
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else we should know
+      placeholder: The city, or the kind of tea house
